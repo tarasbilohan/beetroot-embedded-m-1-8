@@ -1,0 +1,14 @@
+# Naming only: Arduino style (camelCase, UPPER_CASE constants and macros, CamelCase types).
+# A project on another platform (e.g. ESP-IDF) gets its own .clang-tidy in its folder.
+Checks: '-*,readability-identifier-naming'
+WarningsAsErrors: ''
+HeaderFilterRegex: '.*/include/.*' # own headers only, skips .pio libdeps
+CheckOptions:
+  - { key: readability-identifier-naming.FunctionCase,          value: camelBack }
+  - { key: readability-identifier-naming.VariableCase,          value: camelBack }
+  - { key: readability-identifier-naming.ParameterCase,         value: camelBack }
+  - { key: readability-identifier-naming.GlobalConstantCase,    value: UPPER_CASE }
+  - { key: readability-identifier-naming.ConstexprVariableCase, value: UPPER_CASE }
+  - { key: readability-identifier-naming.MacroDefinitionCase,   value: UPPER_CASE }
+  - { key: readability-identifier-naming.EnumConstantCase,      value: UPPER_CASE }
+  - { key: readability-identifier-naming.TypeCase,              value: CamelCase }
