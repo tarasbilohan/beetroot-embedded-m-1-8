@@ -1,7 +1,8 @@
 {
   "folders": [
     { "path": "module_1_8_homework_1" },
-    { "path": "module_1_8_homework_2" }
+    { "path": "module_1_8_homework_2" },
+    { "path": "module_1_8_homework_3" }
   ],
   "settings": {
     "platformio-ide.activateProjectOnTextEditorChange": true
