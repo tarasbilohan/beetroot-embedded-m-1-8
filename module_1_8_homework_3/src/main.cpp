@@ -1,4 +1,5 @@
 #include <Arduino.h>
+#include <Button.h>
 
 #define ADC_PIN 4
 #define CONTROLLER_PIN 15
@@ -18,13 +19,8 @@ const unsigned long DEBOUNCE_DELAY = 50;
 
 bool isControllerOn = false;
 
-int buttonModeState = HIGH;
-int lastButtonModeReading = HIGH;
-unsigned long lastDebounceTimeMode = 0;
-
-int buttonManualState = HIGH;
-int lastButtonManualReading = HIGH;
-unsigned long lastDebounceTimeManual = 0;
+Button buttonMode(BUTTON_MODE, DEBOUNCE_DELAY);
+Button buttonManual(BUTTON_MANUAL, DEBOUNCE_DELAY);
 
 bool autoMode = true;
 bool manualOn = false;
@@ -40,8 +36,8 @@ void setup()
   pinMode(PIN_MODE, OUTPUT);
   digitalWrite(PIN_MODE, LOW);
 
-  pinMode(BUTTON_MODE, INPUT_PULLUP);
-  pinMode(BUTTON_MANUAL, INPUT_PULLUP);
+  buttonMode.begin();
+  buttonManual.begin();
 
   // Set the ADC resolution to 12 bits (0-4095)
   analogReadResolution(12);
@@ -83,78 +79,34 @@ void handleAdc()
 
 void handleButtonMode()
 {
-  // 1. Зчитуємо поточний стан кнопки
-  int reading = digitalRead(BUTTON_MODE);
-
-  // 2. Якщо сигнал змінився — скидаємо таймер
-  if (reading != lastButtonModeReading)
+  if (!buttonMode.wasPressed())
   {
-    lastDebounceTimeMode = millis();
+    return;
   }
 
-  // 3. Перевіряємо, чи пройшов час антибрязкоту
-  if ((millis() - lastDebounceTimeMode) > DEBOUNCE_DELAY)
+  Serial.println("Button Mode Pressed!");
+
+  autoMode = !autoMode;
+  Serial.println(autoMode ? "Auto mode" : "Manual mode");
+
+  digitalWrite(PIN_MODE, autoMode ? LOW : HIGH);
+
+  if (!autoMode)
   {
-
-    // 4. Якщо стан кнопки стабільний — оновлюємо стан
-    if (reading != buttonModeState)
-    {
-      buttonModeState = reading;
-
-      // 5. Якщо кнопка натиснута (LOW) — збільшуємо лічильник
-      if (buttonModeState == LOW)
-      {
-        Serial.println("Button Mode Pressed!");
-
-        autoMode = !autoMode;
-        Serial.println(autoMode ? "Auto mode" : "Manual mode");
-
-        digitalWrite(PIN_MODE, autoMode ? LOW : HIGH);
-
-        if (!autoMode)
-        {
-          manualOn = isControllerOn;
-        }
-      }
-    }
+    manualOn = isControllerOn;
   }
-
-  // 6. Зберігаємо поточне зчитане
-  lastButtonModeReading = reading;
 }
 
 void handleButtonManual()
 {
-  // 1. Зчитуємо поточний стан кнопки
-  int reading = digitalRead(BUTTON_MANUAL);
-
-  // 2. Якщо сигнал змінився — скидаємо таймер
-  if (reading != lastButtonManualReading)
+  if (!buttonManual.wasPressed())
   {
-    lastDebounceTimeManual = millis();
+    return;
   }
 
-  // 3. Перевіряємо, чи пройшов час антибрязкоту
-  if ((millis() - lastDebounceTimeManual) > DEBOUNCE_DELAY)
-  {
-
-    // 4. Якщо стан кнопки стабільний — оновлюємо стан
-    if (reading != buttonManualState)
-    {
-      buttonManualState = reading;
-
-      // 5. Якщо кнопка натиснута (LOW) — збільшуємо лічильник
-      if (buttonManualState == LOW)
-      {
-        manualOn = !manualOn;
-        Serial.println("Button Manual Pressed!");
-        Serial.println(manualOn ? "Manual mode ON" : "Manual mode OFF");
-      }
-    }
-  }
-
-  // 6. Зберігаємо поточне зчитане
-  lastButtonManualReading = reading;
+  manualOn = !manualOn;
+  Serial.println("Button Manual Pressed!");
+  Serial.println(manualOn ? "Manual mode ON" : "Manual mode OFF");
 }
 
 void loop()
