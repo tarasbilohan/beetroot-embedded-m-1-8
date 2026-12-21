@@ -45,13 +45,13 @@ void setup()
 
 void loop()
 {
-  unsigned long currentMillis = millis();
+  const unsigned long currentMillis = millis();
   if (currentMillis - previousMillis >= adcIntervalMs)
   {
     previousMillis = currentMillis;
 
-    int adcRawValue = analogRead(ADC_PIN);
-    int voltageMv = adcRawValue * VREF / ADC_MAX_VALUE;
+    const int adcRawValue = analogRead(ADC_PIN);
+    const int voltageMv = static_cast<int>(adcRawValue * VREF / ADC_MAX_VALUE);
 
     Serial.printf("Debug\n   ");
     Serial.printf("ADC raw value %d; Millivolts %d;\n", adcRawValue, voltageMv);

@@ -11,9 +11,9 @@
 unsigned long previousMillis = 0;
 unsigned long adcIntervalMs = 500;
 
-int RawToMillivolts(int adcRawData)
+int rawToMillivolts(int adcRawData)
 {
-  return ((long)adcRawData * VREF) / ADC_MAX_VALUE;
+  return static_cast<int>((static_cast<long>(adcRawData) * VREF) / ADC_MAX_VALUE);
 }
 
 void handleController(int sensorVoltageMv)
@@ -53,19 +53,19 @@ void setup()
 
 void loop()
 {
-  unsigned long currentMillis = millis();
+  const unsigned long currentMillis = millis();
   if (currentMillis - previousMillis >= adcIntervalMs)
   {
     previousMillis = currentMillis;
 
     // Read the ADC RAW value
-    int adcRawData = analogRead(ADC_PIN);
+    const int adcRawData = analogRead(ADC_PIN);
 
     // Convert the RAW value to millivolts
-    int calcVoltageMv = RawToMillivolts(adcRawData);
+    const int calcVoltageMv = rawToMillivolts(adcRawData);
 
     // Read the millivolts
-    int calibratedVoltageMv = analogReadMilliVolts(ADC_PIN);
+    const int calibratedVoltageMv = static_cast<int>(analogReadMilliVolts(ADC_PIN));
 
     Serial.printf("Debug\n   ");
     Serial.printf("ADC value %d; Millivolts %d; Millivolts %d;\n", adcRawData, calcVoltageMv,

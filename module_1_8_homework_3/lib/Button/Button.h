@@ -6,7 +6,7 @@
 class Button
 {
 public:
-  explicit Button(uint8_t pin, unsigned long debounceDelayMs = 50);
+  explicit Button(uint8_t pin, unsigned long debounceDelayMs = 50) noexcept;
 
   void begin();
 

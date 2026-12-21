@@ -44,7 +44,7 @@ void setup()
   analogSetAttenuation(ADC_11db);
 }
 
-void handleController(int sensorVoltageMv)
+void handleController(uint32_t sensorVoltageMv)
 {
   // Voltage drops as it gets darker: turn on below the lower threshold, off above the upper one
   if (!isControllerOn && sensorVoltageMv < THRESHOLD_DOWN)
@@ -65,14 +65,14 @@ void handleController(int sensorVoltageMv)
 
 void handleAdc()
 {
-  unsigned long currentMillis = millis();
+  const unsigned long currentMillis = millis();
 
   if (currentMillis - previousMillis >= ADC_INTERVAL_MS)
   {
     previousMillis = currentMillis;
 
     // Read the millivolts
-    int calibratedVoltageMv = analogReadMilliVolts(ADC_PIN);
+    const uint32_t calibratedVoltageMv = analogReadMilliVolts(ADC_PIN);
     handleController(calibratedVoltageMv);
   }
 }

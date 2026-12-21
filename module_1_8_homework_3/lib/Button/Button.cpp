@@ -1,6 +1,6 @@
 #include "Button.h"
 
-Button::Button(uint8_t pin, unsigned long debounceDelayMs) : pin(pin), debounceDelayMs(debounceDelayMs) {}
+Button::Button(uint8_t pin, unsigned long debounceDelayMs) noexcept : pin(pin), debounceDelayMs(debounceDelayMs) {}
 
 void Button::begin()
 {
@@ -9,7 +9,7 @@ void Button::begin()
 
 bool Button::wasPressed()
 {
-  int reading = digitalRead(pin);
+  const int reading = digitalRead(pin);
   bool pressed = false;
 
   // Any signal change restarts the debounce timer
