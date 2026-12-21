@@ -2,9 +2,20 @@
   "folders": [
     { "path": "module_1_8_homework_1" },
     { "path": "module_1_8_homework_2" },
-    { "path": "module_1_8_homework_3" }
+    { "path": "module_1_8_homework_3" },
+    { "path": ".", "name": "shared" }
   ],
   "settings": {
-    "platformio-ide.activateProjectOnTextEditorChange": true
+    "platformio-ide.activateProjectOnTextEditorChange": true,
+    // Projects are listed as their own folders: hide them in the repo root folder.
+    // Patterns are relative to each folder, so the projects themselves are unaffected
+    "files.exclude": {
+      "module_*": true
+    },
+    // Editor diagnostics via clangd (Homebrew LLVM, same version as `pio run -t tidy`);
+    // Microsoft IntelliSense is off so the two engines do not report twice
+    "C_Cpp.intelliSenseEngine": "disabled",
+    "clangd.path": "/opt/homebrew/opt/llvm/bin/clangd",
+    "clangd.arguments": ["--clang-tidy", "--header-insertion=never"]
   }
 }
